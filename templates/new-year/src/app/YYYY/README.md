@@ -12,7 +12,7 @@
 - [ ] 메인 페이지 — `page.tsx`
 - [ ] 디자이너·작품 데이터 — `_components/designers.ts`, `_components/works.ts`
 - [ ] Vercel 프로젝트 `khid-grad-YYYY` 만들기 (Root Directory = `YYYY`) — 저장소 README "새 연도 추가"
-- [ ] 마지막 점검 — `python3 scripts/check-year.py YYYY` (남은 "[정하기]", 다른 연도 숫자, 빠진 파일을 찾아 줌)
+- [ ] 마지막 점검 — `python3 scripts/check-year.py YYYY` (남은 "[정하기]", 다른 연도 숫자, 빠진 파일을 찾아 줌. 괜찮은 숫자는 `YYYY/check-ignore.txt`에 적으면 다음부터 안 나옴)
 
 ## 다른 연도에서 가져온 기능
 가져올 때마다 아래에 적어 두세요. 다음 해에 "이 기능을 그대로 쓸지" 판단하는 근거가 됩니다.
