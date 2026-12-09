@@ -1,0 +1,51 @@
+# check-year.py 무시 목록 (2024)
+# 점검에서 걸렸지만 확인해 보니 고칠 필요 없는 것을 적어 두면 다음부터 안 나옵니다.
+# 한 줄에 하나:  파일 | 그 줄에 들어 있는 글자
+#   - 파일은 2024/src/app/2024/ 기준 경로. 일부러 안 넣은 파일은 파일 이름만 (예: apple-icon.png | 없어도 됨)
+#   - 글자는 그 줄을 찾을 수 있는 짧은 부분 (줄 번호가 바뀌어도 계속 맞도록 줄 번호는 안 씀)
+#   - 빈칸 둘 + # 뒤는 설명
+
+# 작업 메모 속 날짜 (화면에 안 나옴)
+2024.css | 임)를 보고 따라 만듦 (2026-11-04)
+_components/Header.tsx | (아임웹의 Main · 2023은 뺌, Behind는 새
+_components/Header.tsx | 는 그대로 (사용자 결정 2026-11-04)
+_components/Header.tsx | 바로 옮김 (사용자 결정 2026-11-04)
+_components/Header.tsx | 여서 칠함 (사용자 결정 2026-11-04). 스크롤해도
+_components/Header.tsx | 왔지만 뺌, 사용자 결정 2026-11-05). Desig
+_components/Header.tsx | 었지만 뺌, 사용자 결정 2026-11-04)
+_components/MovingPoster.tsx | 버튼 없음 (사용자 결정 2026-11-04)
+_components/Ph.tsx | 미지는 사용자가 따로 줌(2026-11-04), 다 넣으면
+_components/behind.ts | 새 페이지 (사용자 결정 2026-11-04)
+_components/behind.ts | 면에 매긴 번호 1~9 (2026-11-04)
+_components/behind.ts | 193MB → 45MB, 2026-11-05)
+_components/designers.ts | er 메뉴 순서 그대로 (2026-11-04).
+_components/designers.ts | /<slug>.webp (2026-11-04)
+_components/designers.ts | 일단 나눔 (사용자 결정 2026-11-04):
+_components/designers.ts | 서영 20 (사용자 확인 2026-11-04) → 나머지
+_components/works.ts | 순서·제목·팀원 그대로 (2026-11-04).
+_components/works.ts | rk-panels.ts (2026-11-04)
+_components/works.ts | eb.ts (사용자 결정 2026-11-05)
+_components/works.ts | 내용 영상" 응답 8개 (2026-11-04) — 유튜브·
+_components/works.ts | 으로 바꿈, 사용자 결정 2026-11-04)
+_components/works.ts | 소도 없음 (사용자 결정 2026-11-05)
+_components/works.ts | 트에서 뺌 (사용자 결정 2026-11-05) — 줄은 남
+behind/page.tsx | 새 페이지 (사용자 결정 2026-11-04)
+behind/page.tsx | 막대 보임 (사용자 결정 2026-11-04). 유튜브도
+designers/page.tsx | mmittee.webp (2026-11-04)
+layout.tsx | g.jpg (사용자 결정 2026-11-05)
+layout.tsx | 32×32 (사용자 결정 2026-11-04)
+layout.tsx | 다고 정함 (사용자 결정 2026-11-04)
+layout.tsx | 면서 없앰 (사용자 결정 2026-11-04)
+page.tsx | 일로 바꿈 (사용자 결정 2026-11-04)
+projects/[cat]/[id]/page.tsx | 백을 맞춤, 사용자 결정 2026-11-05)
+
+# 이미지 크기 숫자 (연도 아님)
+_components/work-panels-imweb.ts | 2500], [1920, 2002]],
+_components/work-panels-imweb.ts | 2581], [1920, 2023], [1920, 1625
+_components/work-panels.ts | 1080], [1920, 2012], [1920, 2551
+_components/works.ts | 920x2500,1920x2002"],
+_components/works.ts | 30531332,1920x2012,1920x2551,192
+_components/works.ts | 920x2581,1920x2023,1920x1625,192
+
+# 일부러 안 넣은 파일
+apple-icon.png | 없어도 됨  # 홈 화면 아이콘 — 필요 없다고 정함 (2026-11-04, layout.tsx 메모 참고)

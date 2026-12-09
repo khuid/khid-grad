@@ -1,0 +1,43 @@
+# check-year.py 무시 목록 (2025)
+# 점검에서 걸렸지만 확인해 보니 고칠 필요 없는 것을 적어 두면 다음부터 안 나옵니다.
+# 한 줄에 하나:  파일 | 그 줄에 들어 있는 글자
+#   - 파일은 2025/src/app/2025/ 기준 경로. 일부러 안 넣은 파일은 파일 이름만 (예: apple-icon.png | 없어도 됨)
+#   - 글자는 그 줄을 찾을 수 있는 짧은 부분 (줄 번호가 바뀌어도 계속 맞도록 줄 번호는 안 씀)
+#   - 빈칸 둘 + # 뒤는 설명
+
+# 작업 메모 속 날짜 (화면에 안 나옴)
+2025.css | 2026-10-29 사용자 결정:
+_components/Cards.tsx | 42)에 들어감 → 8 (2026-10-31 미리보기에서
+_components/Cards.tsx | 서리 모두 (사용자 결정 2026-11-08, 개발자도구에
+_components/Cards.tsx | 6, 이름은 그대로) — 2026-10-31 프레이머 미리
+_components/CycleTitle.tsx | 서 서서히 섞이지 않음 (2026-10-30 미리보기로 확
+_components/Footer.tsx | footer 컴포넌트. 2026-10-30 프레이머 미리
+_components/GlobalSections.tsx | "일본관련" 폴더만 씀 (2026-10-31)
+_components/GlobalSections.tsx | // 값은 2026-10-31 프레이머 미리
+_components/HeroArrow.tsx | 0.4초(튐 0.2). 2026-10-30 미리보기로 확
+_components/ListLayout.tsx | // (2026-10-30 프레이머 미리
+_components/SectionBar.tsx | ) 아래 180에 붙음 (2026-10-31 프레이머 미리
+_components/categories.ts | // 2026-10-30 프레이머 각
+_components/categories.ts | 타는 고침 (사용자 확인 2026-10-30): 인공지능증
+_components/categories.ts | 국제 고침 (사용자 확인 2026-10-30)
+_components/designers.ts | e 컴포넌트 값 그대로 (2026-10-29 복사본에서 읽
+_components/designers.ts | 고친 것만 (사용자 확인 2026-10-28):
+_components/designers.ts | "@" 뺌 (사용자 확인 2026-10-29)
+_components/designers.ts | 에 만듦 (63명 전원, 2026-10-31)
+_components/global.ts | // 2026-10-30 프레이머에 보
+_components/global.ts | // 사진(2026-10-31): 사용자가
+_components/global.ts | K(Japan Color 2001 Coated) → 반드시
+_components/home.ts | /MMxnQp9ChqY (2026-10-31)
+_components/works.ts | // 2026-10-30 프레이머 작품
+designers/[group]/[slug]/page.tsx | 뀔 때 스프링 0.4초 (2026-10-30 프레이머 값)
+layout.tsx | // 폰트 (2026-10-29 사용자 결정,
+layout.tsx | /2025/og.jpg (2026-10-31)
+layout.tsx | 두운 화면 같은 파일) (2026-10-31)
+layout.tsx | 다고 정함 (사용자 결정 2026-10-31)
+page.tsx | //   (2026-10-30 프레이머 미리
+page.tsx | 도 따로 움직이지 않음 (2026-10-30 미리보기로 확
+page.tsx | 받아 씀 (사용자 요청 2026-10-31) */}
+page.tsx | 로 보여 뺌(사용자 결정 2026-10-30). 로고 폭은
+
+# 일부러 안 넣은 파일
+apple-icon.png | 없어도 됨  # 홈 화면 아이콘 — 필요 없다고 정함 (2026-10-31, layout.tsx 메모 참고)

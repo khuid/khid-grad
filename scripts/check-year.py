@@ -7,8 +7,9 @@
   4. 다른 연도 폴더를 불러오는 코드(import)
   5. 연결: 공통 부품 복사본이 common/과 같은지, 파일 주소 구분(assetPrefix), 진짜 주소(canonical), 입구 연결, 보안 알림 등록
 2·4는 일부러 남긴 것일 수도 있으니(예: "2026년부터 시작된 전시" 문구) 하나씩 보고 판단.
-2에서 확인해 보니 괜찮은 것(작품 소개글 속 "2046년", 이메일 속 숫자 등)은 그 연도 폴더의
-check-ignore.txt(예: 2027/check-ignore.txt)에 적어 두면 다음부터 안 나옴 — 적는 법은 그 파일 맨 위 설명 참고.
+2에서 확인해 보니 괜찮은 것(작품 소개글 속 "2046년", 이메일 속 숫자 등)과 3에서 일부러 안 넣기로 정한 파일
+(예: 홈 화면 아이콘)은 그 연도 폴더의 check-ignore.txt(예: 2026/check-ignore.txt)에 적어 두면 다음부터 안 나옴
+— 적는 법은 그 파일 맨 위 설명 참고.
 
 실행 (저장소 맨 위 폴더에서):
   python3 scripts/check-year.py 2027
@@ -39,12 +40,16 @@ def report(title, items):
     problems += len(items)
 
 
-# 무시 목록: 한 줄에 "파일 | 그 줄에 들어 있는 글자". # 뒤는 설명. 파일은 src/app/YYYY/ 기준 경로
+# 무시 목록: 한 줄에 "파일 | 그 줄에 들어 있는 글자". 파일은 src/app/YYYY/ 기준 경로
+# "#"로 시작하는 줄과 "  # "(빈칸 둘 + # + 빈칸) 뒤는 설명 — 색 값(#050202 등)은 설명으로 안 봄
+# 일부러 안 넣은 파일은 "apple-icon.png | 없어도 됨"처럼 파일 이름만 적음
 ignore = []
 ign_file = YAPP / "check-ignore.txt"
 if ign_file.exists():
     for raw in ign_file.read_text(encoding="utf-8").splitlines():
-        raw = raw.split("#", 1)[0].strip()
+        if raw.lstrip().startswith("#"):
+            continue
+        raw = raw.split("  # ", 1)[0].strip()
         if "|" in raw:
             path, text = (x.strip() for x in raw.split("|", 1))
             if path and text:
@@ -55,6 +60,14 @@ def ignored(f, line):
     rel = f.relative_to(APP).as_posix()
     for item in ignore:
         if item[0] == rel and item[1] in line:
+            item[2] = True
+            return True
+    return False
+
+
+def ignored_file(name):
+    for item in ignore:
+        if item[0] == name:
             item[2] = True
             return True
     return False
@@ -75,16 +88,11 @@ for f in files:
 report("아직 채우지 않은 [정하기]", todo)
 report(f"{YEAR}이 아닌 연도 숫자", years)
 report("다른 연도 폴더를 불러오는 코드", imports)
-stale = [f"{YEAR}/check-ignore.txt: {p} | {t}  (이제 안 걸림 — 지워도 됨)" for p, t, used in ignore if not used]
-if stale:
-    print("\n(참고) 무시 목록 중 더 이상 해당 없는 줄:")
-    for x in stale:
-        print("  ", x)
 
 missing = []
 if not list(APP.glob("icon*")):
     missing.append(f"파비콘: {YEAR}/src/app/{YEAR}/icon.svg (또는 icon.png)")
-if not (APP / "apple-icon.png").exists():
+if not (APP / "apple-icon.png").exists() and not ignored_file("apple-icon.png"):
     missing.append(f"홈 화면 아이콘: {YEAR}/src/app/{YEAR}/apple-icon.png (180×180)")
 if not (APP / f"{YEAR}.css").exists():
     missing.append(f"연도 스타일: {YEAR}/src/app/{YEAR}/{YEAR}.css")
@@ -112,5 +120,11 @@ for need in (f'"/{YEAR}"', f'"/{YEAR}/:path*"', f'"/{YEAR}-static/:path*"', f'"/
 if f'"/{YEAR}"' not in (ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"):
     links.append(f'.github/dependabot.yml의 directories에 "/{YEAR}" 없음 (보안 알림을 못 받음)')
 report("연결", links)
+
+stale = [f"{YEAR}/check-ignore.txt: {p} | {t}  (이제 안 걸림 — 지워도 됨)" for p, t, used in ignore if not used]
+if stale:
+    print("\n(참고) 무시 목록 중 더 이상 해당 없는 줄:")
+    for x in stale:
+        print("  ", x)
 
 print("\n문제 없음" if not problems else f"\n확인할 것 {problems}개")
