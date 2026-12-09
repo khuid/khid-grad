@@ -481,6 +481,7 @@ const LINKS: Record<string, [label: string, href: string][]> = {
   "ai/onu": [["YouTube", "https://youtu.be/YqGudwsIVpE?si=gGQZGsKeaByTl9H-"]],
   "ai/whew": [["YouTube", "https://youtu.be/1cD5gV2JCIA?si=_G8guO3xq862l0Rg"]],
   "ai/ssoc": [["Website", "https://ssoc-studio.github.io/ssoc/"]], // 칸에 주소만 적혀 있어 이름은 Website
+  "capstone/tuk": [["YouTube", "https://youtu.be/4pFiwBBKZMI?si=GWljqGvF3Ne8swh_"]],
   "capstone/orr": [
     ["Behance", "https://www.behance.net/myoungseon"],
     ["Behance", "https://www.behance.net/52cbd72b"],
