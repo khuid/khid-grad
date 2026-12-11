@@ -96,10 +96,11 @@ export default function SiteCursor({ heroId }: { heroId: string }) {
   }, [heroId]);
 
   return (
+    // z-[1000]: 페이지 위에 뜨는 어떤 창(BEHIND 크게 보기 z-[100] 등)보다도 위 — 포인터는 항상 맨 위 (2026-12-12)
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed top-0 left-0 z-[60] opacity-0 transition-opacity duration-150"
+      className="pointer-events-none fixed top-0 left-0 z-[1000] opacity-0 transition-opacity duration-150"
     >
       <div ref={scaleRef} className={`relative origin-top-left transition-transform ${EASE}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
