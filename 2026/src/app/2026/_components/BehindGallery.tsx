@@ -5,19 +5,21 @@ import { type BehindPhoto, behindSrc } from "./behind";
 
 // BEHIND 사진 격자(2026-12-11 "B 테트리스 격자") + 누르면 크게 보기.
 // 칸은 3:2. 큰 사진은 2칸×2칸, 세로 사진은 1칸×2칸, 빈자리는 뒤 사진이 채움(grid-flow-dense).
-// 사진 바깥 여백(위·좌우 같은 값, 아래는 그 2배): 모바일 12 / 태블릿(768~) 24 / 데스크탑(1000~) 36 — 2026-12-12 결정.
-// 띠 위아래 흰 틈(4)까지 쳐서 띠 선 기준으로 맞춤: 위 24/36(pt 20/32), 아래 48/72(pb 44/68). 모바일은 그대로(pt 12·pb 24)
+// 사진 바깥 여백(위·좌우 같은 값, 아래는 그 2배) — 2026-12-12 결정:
+//   모바일 12, 태블릿(768~)·데스크탑(1000~)은 띠 글씨 시작점과 같게 28 / 40(SectionBar의 px-7 / px-[40px]).
+//   위·아래는 띠 위아래 흰 틈(4)까지 쳐서 띠 선 기준: 위 12/28/40(pt 8/24/36), 아래 24/56/80(pb 20/52/76)
+//   좌우는 프레임 세로선(1px)이 이 div의 첫·마지막 1px이라 +1: px 13/29/41 → 선에서 12/28/40, 띠 글씨와 같은 자리
 // 모바일(~767): 2열, 칸 사이 4.
 // 태블릿·데스크탑(768~): 3열. 칸 사이는 768에서 6, 1440(프레임 1340)에서 10, 그 사이는 프레임 폭에 따라 고르게 → 1.779px + 0.6135cqw
 //   cqw = 프레임 폭의 1%(바깥 div가 @container). 칸 높이 = 칸 폭 × 2/3:
-//   모바일 ((100cqw − 24 − 4) / 2) × 2/3
-//   태블릿~ ((100cqw − 2×여백 − 2×칸 사이) / 3) × 2/3 = 21.9496cqw − 11.457px(여백 24) / − 16.791px(여백 36)
+//   모바일 ((100cqw − 26 − 4) / 2) × 2/3
+//   태블릿~ ((100cqw − 2×여백 − 2×칸 사이) / 3) × 2/3 = 21.9496cqw − 13.679px(px 29) / − 19.012px(px 41)
 export default function BehindGallery({ photos, label }: { photos: BehindPhoto[]; label: string }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="@container">
-      <div className="p-[12px] pb-[24px] min-[768px]:p-[24px] min-[768px]:pt-[20px] min-[768px]:pb-[44px] min-[1000px]:p-[36px] min-[1000px]:pt-[32px] min-[1000px]:pb-[68px]">
-        <ul className="grid grid-flow-dense auto-rows-[calc((100cqw-28px)/3)] grid-cols-2 gap-[4px] min-[768px]:auto-rows-[calc(21.9496cqw-11.457px)] min-[1000px]:auto-rows-[calc(21.9496cqw-16.791px)] min-[768px]:grid-cols-3 min-[768px]:gap-[calc(1.779px+0.6135cqw)]">
+      <div className="px-[13px] pt-[8px] pb-[20px] min-[768px]:px-[29px] min-[768px]:pt-[24px] min-[768px]:pb-[52px] min-[1000px]:px-[41px] min-[1000px]:pt-[36px] min-[1000px]:pb-[76px]">
+        <ul className="grid grid-flow-dense auto-rows-[calc((100cqw-30px)/3)] grid-cols-2 gap-[4px] min-[768px]:auto-rows-[calc(21.9496cqw-13.679px)] min-[1000px]:auto-rows-[calc(21.9496cqw-19.012px)] min-[768px]:grid-cols-3 min-[768px]:gap-[calc(1.779px+0.6135cqw)]">
           {photos.map((p, i) => (
             <li key={p.name} className={p.big ? "col-span-2 row-span-2" : p.portrait ? "row-span-2" : ""}>
               <button
