@@ -112,7 +112,7 @@ function Viewer({
       />
       <p
         lang="en"
-        className="absolute top-[16px] left-[16px] text-[14px] font-semibold tracking-[-0.04em] text-key tabular-nums min-[1000px]:top-[20px] min-[1000px]:left-[24px] min-[1000px]:text-[18px]"
+        className="absolute top-[16px] left-1/2 -translate-x-1/2 text-[14px] font-semibold tracking-[-0.04em] text-key tabular-nums min-[1000px]:top-[20px] min-[1000px]:text-[18px]"
       >
         {index + 1} / {n}
       </p>
