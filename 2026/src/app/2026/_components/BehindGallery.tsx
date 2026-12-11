@@ -41,7 +41,7 @@ export default function BehindGallery({ photos, label }: { photos: BehindPhoto[]
 }
 
 // 크게 보기: 화면에 잘리지 않게 사진 전체(object-contain), 좌우 넘김(버튼·키보드 ←→·밀기), 닫기(버튼·Esc·바깥 누르기).
-// 넘김 버튼: 모바일은 아래 양쪽, 태블릿~는 가운데 높이 양쪽
+// 넘김 버튼: 모바일은 아래 양쪽, 태블릿~는 가운데 높이 양쪽. 번호·넘김 화살표는 회색(#A5A5A5, 사이트의 회색 보조 글자), 화살표는 올리거나 누르면 key 파랑 (2026-12-12)
 function Viewer({
   photos,
   index,
@@ -85,7 +85,7 @@ function Viewer({
   }, [index, n, photos]);
 
   const arrow =
-    "absolute bottom-[6px] z-10 flex size-[44px] min-[768px]:top-1/2 min-[768px]:bottom-auto min-[768px]:-translate-y-1/2 items-center justify-center text-key transition-colors hover:text-deepblue min-[1000px]:size-[56px]";
+    "absolute bottom-[6px] z-10 flex size-[44px] min-[768px]:top-1/2 min-[768px]:bottom-auto min-[768px]:-translate-y-1/2 items-center justify-center text-[#a5a5a5] transition-colors hover:text-key active:text-key min-[1000px]:size-[56px]";
 
   return (
     <div
@@ -112,7 +112,7 @@ function Viewer({
       />
       <p
         lang="en"
-        className="absolute top-[16px] left-1/2 -translate-x-1/2 text-[14px] font-semibold tracking-[-0.04em] text-key tabular-nums min-[1000px]:top-[20px] min-[1000px]:text-[18px]"
+        className="absolute top-[16px] left-1/2 -translate-x-1/2 text-[14px] font-semibold tracking-[-0.04em] text-[#a5a5a5] tabular-nums min-[1000px]:top-[20px] min-[1000px]:text-[18px]"
       >
         {index + 1} / {n}
       </p>
