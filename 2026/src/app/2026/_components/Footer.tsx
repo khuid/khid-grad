@@ -84,10 +84,20 @@ export default function Footer() {
           ))}
         </dl>
 
-        {/* 경희 휘장 + KHID 로고. 태블릿·데스크탑(768~)은 4 내림(사용자 결정 2026-10-28) */}
+        {/* 경희 휘장(학과 홈페이지 링크) + KHID 로고. 태블릿·데스크탑(768~)은 4 내림(사용자 결정 2026-10-28) */}
         <div className="flex items-center gap-3 [grid-area:logo] min-[768px]:-mb-1 min-[768px]:self-end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/2026/footer/khu-emblem.svg" alt="경희대학교" width={40} height={40} className="block size-[40px]" />
+          {/* 휘장 → 학과 홈페이지(새 탭). 모바일 상단바에서 휘장 아이콘을 뺀 대신 여기에 링크(2026-12-11) */}
+          <a
+            href="https://id.khu.ac.kr/id_kor/user/main/view.do"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="경희대학교 산업디자인학과 홈페이지"
+            title="경희대학교 산업디자인학과"
+            className="block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/2026/footer/khu-emblem.svg" alt="경희대학교" width={40} height={40} className="block size-[40px]" />
+          </a>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/2026/footer/khid-logo.svg" alt="KHID" width={52} height={18} className="block h-[18px] w-[52px]" />
         </div>

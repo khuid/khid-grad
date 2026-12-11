@@ -1,6 +1,6 @@
 import BackButton from "./BackButton";
 import Footer from "./Footer";
-import Header from "./Header";
+import Header, { type NavKey } from "./Header";
 import { FRAME, Node } from "./SectionBar";
 import SiteCursor from "./SiteCursor";
 
@@ -11,7 +11,7 @@ export default function SubPage({
   current,
   children,
 }: {
-  current: "projects" | "designers";
+  current: NavKey;
   children: React.ReactNode;
 }) {
   return (
