@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 };
 
 // BEHIND: 전시 현장·비하인드 사진만 보여 주는 페이지(제목·설명·분류 없음 — 2026-12-11 결정).
-// 구역은 띠 두 개로 나눔: 비하인드 / DDP 내일을 여는 전. 띠는 메인 [3] 띠와 같은 모양이지만 붙지 않고 같이 올라감.
+// 구역은 띠 두 개로 나눔: 비하인드 BEHIND THE SCENES / 내일을 여는 디자인전 DDP NEXT DESIGN(2026-12-12 이름 확정). 띠는 메인 [3] 띠와 같은 모양이지만 붙지 않고 같이 올라감.
 // 상단바 아래 여백 12(모바일) / 24(768~) 뒤 바로 첫 띠. 사진 순서·크기는 _components/behind.ts
 export default function BehindPage() {
   return (
@@ -27,10 +27,10 @@ export default function BehindPage() {
         </div>
       </section>
       <section aria-labelledby="behind-ddp">
-        <SectionBar id="behind-ddp" ko="DDP 내일을 여는 전" sticky={false} />
+        <SectionBar id="behind-ddp" ko="내일을 여는 디자인전" en="DDP NEXT DESIGN" sticky={false} />
         <div className={`mx-auto ${FRAME}`}>
           {DDP_PHOTOS.length > 0 ? (
-            <BehindGallery photos={DDP_PHOTOS} label="DDP 내일을 여는 전" />
+            <BehindGallery photos={DDP_PHOTOS} label="내일을 여는 디자인전" />
           ) : (
             <p className="px-4 py-16 text-center text-[15px] font-medium tracking-[-0.04em] text-[#a5a5a5] min-[768px]:py-24 min-[1000px]:text-[18px]">
               준비 중

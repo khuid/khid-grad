@@ -31,7 +31,7 @@ export const BEHIND_PHOTOS: BehindPhoto[] = [
   { name: "identity12" },
 ];
 
-// DDP 내일을 여는 전 사진 — 아직 없음(받으면 같은 방식으로 추가)
+// 내일을 여는 디자인전(DDP NEXT DESIGN) 사진 — 아직 없음(받으면 같은 방식으로 추가)
 export const DDP_PHOTOS: BehindPhoto[] = [];
 
 export const behindSrc = (name: string, small = false) => `/2026/behind/${name}${small ? "-s" : ""}.webp`;
