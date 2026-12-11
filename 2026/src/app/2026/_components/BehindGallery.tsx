@@ -5,17 +5,17 @@ import { type BehindPhoto, behindSrc } from "./behind";
 
 // BEHIND 사진 격자(2026-12-11 "B 테트리스 격자") + 누르면 크게 보기.
 // 칸은 3:2. 큰 사진은 2칸×2칸, 세로 사진은 1칸×2칸, 빈자리는 뒤 사진이 채움(grid-flow-dense).
-// 모바일(~767): 2열, 칸 사이 3.6, 안쪽 여백 12.
-// 태블릿·데스크탑(768~): 3열, 칸 사이·여백은 프레임 폭 비례(768에서 5.1 / 24 → 데스크탑은 같은 비율로 커짐).
-// 2026-12-12: 칸 사이를 처음(모바일 6 / 1.228cqw)의 60%로 줄임.
+// 모바일(~767): 2열, 칸 사이 4, 안쪽 여백 12.
+// 태블릿·데스크탑(768~): 3열, 안쪽 여백은 프레임 폭의 3.488%(768에서 24).
+//   칸 사이는 2026-12-12 결정값: 768에서 6, 1440(프레임 1340)에서 10, 그 사이는 프레임 폭에 따라 고르게 → 1.779px + 0.6135cqw
 //   cqw = 프레임 폭의 1%(바깥 div가 @container). 칸 높이 = 칸 폭 × 2/3:
-//   모바일 ((100cqw − 24 − 3.6) / 2) × 2/3, 태블릿~ ((100 − 2×3.488 − 2×0.737)cqw / 3) × 2/3 = 20.344cqw
+//   모바일 ((100cqw − 24 − 4) / 2) × 2/3, 태블릿~ ((93.024cqw − 2 × 칸 사이) / 3) × 2/3 = 20.399cqw − 0.791px
 export default function BehindGallery({ photos, label }: { photos: BehindPhoto[]; label: string }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="@container">
       <div className="p-[12px] pb-[24px] min-[768px]:p-[3.488cqw] min-[768px]:pb-[6.976cqw]">
-        <ul className="grid grid-flow-dense auto-rows-[calc((100cqw-27.6px)/3)] grid-cols-2 gap-[3.6px] min-[768px]:auto-rows-[20.344cqw] min-[768px]:grid-cols-3 min-[768px]:gap-[0.737cqw]">
+        <ul className="grid grid-flow-dense auto-rows-[calc((100cqw-28px)/3)] grid-cols-2 gap-[4px] min-[768px]:auto-rows-[calc(20.399cqw-0.791px)] min-[768px]:grid-cols-3 min-[768px]:gap-[calc(1.779px+0.6135cqw)]">
           {photos.map((p, i) => (
             <li key={p.name} className={p.big ? "col-span-2 row-span-2" : p.portrait ? "row-span-2" : ""}>
               <button
