@@ -33,7 +33,7 @@ export default function BehindPage() {
             <BehindGallery photos={DDP_PHOTOS} label="DDP 내일을 여는 전" />
           ) : (
             <p className="px-4 py-16 text-center text-[15px] font-medium tracking-[-0.04em] text-[#a5a5a5] min-[768px]:py-24 min-[1000px]:text-[18px]">
-              사진 준비 중
+              준비 중
             </p>
           )}
         </div>
