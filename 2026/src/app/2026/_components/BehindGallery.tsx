@@ -46,7 +46,7 @@ export default function BehindGallery({ photos, label }: { photos: BehindPhoto[]
 }
 
 // 크게 보기: 화면에 잘리지 않게 사진 전체(object-contain), 좌우 넘김(버튼·키보드 ←→·밀기), 닫기(버튼·Esc·바깥 누르기).
-// 넘김 버튼: 모바일은 아래 양쪽, 태블릿~는 가운데 높이 양쪽. 번호·넘김 화살표는 회색(#A5A5A5, 사이트의 회색 보조 글자), 화살표는 올리거나 누르면 key 파랑 (2026-12-12)
+// 번호·넘김 화살표는 회색(#A5A5A5, 사이트의 회색 보조 글자), 화살표는 올리거나 누르면 key 파랑 (2026-12-12)
 function Viewer({
   photos,
   index,
@@ -89,8 +89,11 @@ function Viewer({
     for (const d of [1, -1]) new Image().src = behindSrc(photos[(index + d + n) % n].name);
   }, [index, n, photos]);
 
+  // 태블릿~: 넘김 버튼은 화면 양쪽 가운데 높이, 번호는 화면 위 가운데(모두 화면 기준 absolute)
+  // 모바일: 사진 바로 아래 한 줄에 ‹ 번호 › (2026-12-12 결정) — 사진+그 줄을 세로 가운데로 묶음.
+  //   768~에서는 묶음 div가 contents라 안의 요소가 위 규칙대로 화면 기준으로 놓임
   const arrow =
-    "absolute bottom-[6px] z-10 flex size-[44px] min-[768px]:top-1/2 min-[768px]:bottom-auto min-[768px]:-translate-y-1/2 items-center justify-center text-[#a5a5a5] transition-colors hover:text-key active:text-key min-[1000px]:size-[56px]";
+    "z-10 flex size-[44px] items-center justify-center text-[#a5a5a5] transition-colors hover:text-key active:text-key min-[768px]:absolute min-[768px]:top-1/2 min-[768px]:-translate-y-1/2 min-[1000px]:size-[56px]";
 
   return (
     <div
@@ -107,20 +110,34 @@ function Viewer({
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        key={photos[index].name}
-        src={behindSrc(photos[index].name)}
-        alt=""
-        onClick={(e) => e.stopPropagation()}
-        className="absolute inset-x-[16px] top-[56px] bottom-[56px] m-auto max-h-[calc(100%-112px)] max-w-[calc(100%-32px)] object-contain min-[768px]:inset-x-[72px] min-[768px]:max-w-[calc(100%-144px)] min-[1000px]:inset-x-[96px] min-[1000px]:top-[64px] min-[1000px]:bottom-[64px] min-[1000px]:max-h-[calc(100%-128px)] min-[1000px]:max-w-[calc(100%-192px)]"
-      />
-      <p
-        lang="en"
-        className="absolute top-[16px] left-1/2 -translate-x-1/2 text-[14px] font-semibold tracking-[-0.04em] text-[#a5a5a5] tabular-nums min-[1000px]:top-[20px] min-[1000px]:text-[18px]"
-      >
-        {index + 1} / {n}
-      </p>
+      <div className="absolute inset-x-[16px] top-[56px] bottom-[56px] flex flex-col items-center justify-center gap-[8px] min-[768px]:contents">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          key={photos[index].name}
+          src={behindSrc(photos[index].name)}
+          alt=""
+          onClick={(e) => e.stopPropagation()}
+          className="min-h-0 max-w-full object-contain max-[767px]:max-h-[calc(100%-52px)] min-[768px]:absolute min-[768px]:inset-x-[72px] min-[768px]:top-[56px] min-[768px]:bottom-[56px] min-[768px]:m-auto min-[768px]:max-h-[calc(100%-112px)] min-[768px]:max-w-[calc(100%-144px)] min-[1000px]:inset-x-[96px] min-[1000px]:top-[64px] min-[1000px]:bottom-[64px] min-[1000px]:max-h-[calc(100%-128px)] min-[1000px]:max-w-[calc(100%-192px)]"
+        />
+        <div className="-mx-[14px] flex w-[calc(100%+28px)] shrink-0 items-center justify-between min-[768px]:contents">
+          {n > 1 && (
+            <button type="button" aria-label="이전 사진" onClick={(e) => (e.stopPropagation(), go(-1))} className={`${arrow} min-[768px]:left-[2px] min-[1000px]:left-[20px]`}>
+              <Chevron className="-scale-x-100" />
+            </button>
+          )}
+          <p
+            lang="en"
+            className="text-[14px] font-semibold tracking-[-0.04em] text-[#a5a5a5] tabular-nums min-[768px]:absolute min-[768px]:top-[16px] min-[768px]:left-1/2 min-[768px]:-translate-x-1/2 min-[1000px]:top-[20px] min-[1000px]:text-[18px]"
+          >
+            {index + 1} / {n}
+          </p>
+          {n > 1 && (
+            <button type="button" aria-label="다음 사진" onClick={(e) => (e.stopPropagation(), go(1))} className={`${arrow} min-[768px]:right-[2px] min-[1000px]:right-[20px]`}>
+              <Chevron />
+            </button>
+          )}
+        </div>
+      </div>
       <button
         ref={closeRef}
         type="button"
@@ -132,16 +149,6 @@ function Viewer({
           <path d="M5 5l14 14M19 5L5 19" />
         </svg>
       </button>
-      {n > 1 && (
-        <>
-          <button type="button" aria-label="이전 사진" onClick={(e) => (e.stopPropagation(), go(-1))} className={`${arrow} left-[2px] min-[1000px]:left-[20px]`}>
-            <Chevron className="-scale-x-100" />
-          </button>
-          <button type="button" aria-label="다음 사진" onClick={(e) => (e.stopPropagation(), go(1))} className={`${arrow} right-[2px] min-[1000px]:right-[20px]`}>
-            <Chevron />
-          </button>
-        </>
-      )}
     </div>
   );
 }
