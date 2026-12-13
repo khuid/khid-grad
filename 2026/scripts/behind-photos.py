@@ -1,5 +1,6 @@
 """[2026 전용 도구] 비하인드 보정본 사진 → public/2026/behind/
 원본은 work/비하인드/보정완료/ (파일명: 공간01.jpg, 비하인드01.jpg, 아이덴티티001.jpg, 작품01.jpg …)
+  DDP 전시 사진은 work/비하인드/ddp 보정/ (디디피01.jpg … → ddp01)
   큰 보기용  → <이름>.webp   (긴 변 2000 — 복사 방지 겸 웹 크기, 2026-10-23 사진 규칙과 같음)
   목록용     → <이름>-s.webp (긴 변 1000 — 격자의 보통 칸)
   <이름>은 space01, behind01, identity01, work01 처럼 영문(순서·크게 표시는 _components/behind.ts에서)
@@ -7,6 +8,7 @@
 
 실행 (저장소의 2026 폴더에서):
   python3 scripts/behind-photos.py ../../work/비하인드/보정완료
+  python3 scripts/behind-photos.py "../../work/비하인드/ddp 보정"
 """
 import sys
 import unicodedata
@@ -17,7 +19,7 @@ from PIL import Image, ImageOps
 src = Path(sys.argv[1])
 dst = Path("public/2026/behind")
 dst.mkdir(parents=True, exist_ok=True)
-PREFIX = {"공간": "space", "비하인드": "behind", "아이덴티티": "identity", "작품": "work"}
+PREFIX = {"공간": "space", "비하인드": "behind", "아이덴티티": "identity", "작품": "work", "디디피": "ddp"}
 
 for f in sorted(src.glob("*.jpg")):
     stem = unicodedata.normalize("NFC", f.stem)

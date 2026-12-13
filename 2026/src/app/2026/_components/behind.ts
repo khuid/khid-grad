@@ -31,7 +31,17 @@ export const BEHIND_PHOTOS: BehindPhoto[] = [
   { name: "identity12" },
 ];
 
-// 내일을 여는 디자인전(DDP NEXT DESIGN) 사진 — 아직 없음(받으면 같은 방식으로 추가)
-export const DDP_PHOTOS: BehindPhoto[] = [];
+// 내일을 여는 디자인전(DDP NEXT DESIGN) 사진 — 순서·크게는 편집기 order.json 그대로
+export const DDP_PHOTOS: BehindPhoto[] = [
+  { name: "ddp01", big: true },
+  { name: "ddp02" },
+  { name: "ddp05" },
+  { name: "ddp03" },
+  { name: "ddp04", big: true },
+  { name: "ddp08" },
+  { name: "ddp09", big: true },
+  { name: "ddp07" },
+  { name: "ddp06" },
+];
 
 export const behindSrc = (name: string, small = false) => `/2026/behind/${name}${small ? "-s" : ""}.webp`;
