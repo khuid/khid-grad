@@ -38,8 +38,8 @@ export const DDP_PHOTOS: BehindPhoto[] = [
   { name: "ddp05" },
   { name: "ddp03" },
   { name: "ddp04", big: true },
-  { name: "ddp08" },
-  { name: "ddp09", big: true },
+  { name: "ddp09" },
+  { name: "ddp08", big: true },
   { name: "ddp07" },
   { name: "ddp06" },
 ];
