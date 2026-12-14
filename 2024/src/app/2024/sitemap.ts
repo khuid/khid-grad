@@ -1,0 +1,20 @@
+import type { MetadataRoute } from "next";
+import { DESIGNERS } from "./_components/designers";
+import { CATEGORIES, WORKS } from "./_components/works";
+
+// 검색엔진용 페이지 목록 (khid.grad.khu.ac.kr/2024/sitemap.xml). 화면에는 안 보임.
+// 디자이너·작품 데이터에서 자동으로 만들어짐. 입구 entry/robots.txt가 이 주소를 알려 줌
+const SITE = "https://khid.grad.khu.ac.kr";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => `${SITE}${encodeURI(path)}`;
+  return [
+    { url: url("/2024"), priority: 1 },
+    { url: url("/2024/projects") },
+    { url: url("/2024/designers") },
+    { url: url("/2024/behind") },
+    ...CATEGORIES.map((c) => ({ url: url(`/2024/projects/${c.slug}`) })),
+    ...WORKS.filter((w) => w.detail).map((w) => ({ url: url(`/2024/projects/${w.cat}/${w.id}`) })),
+    ...DESIGNERS.map((d) => ({ url: url(`/2024/designers/${d.slug}`) })),
+  ];
+}

@@ -8,6 +8,7 @@ templates/new-year/의 빈 시작 틀로 그 연도 앱 폴더 <연도>/를 만�
   <연도>/fonts-src/             (빈 폴더: 폰트 원본)
   <연도>/scripts/               (빈 폴더: 그 해에만 쓰는 도구)
   entry/vercel.json             ← /<연도> 주소를 새 연도 프로젝트로 넘겨주는 4줄 추가
+  entry/robots.txt              ← 새 연도 페이지 목록(/<연도>/sitemap.xml) 위치 1줄 추가
   .github/dependabot.yml        ← 새 연도 폴더를 보안 알림 목록에 추가
 2026 등 이전 연도 폴더를 통째로 복사하지 않는 이유: 그 해의 날짜·색·설정이 모르는 사이에 따라오기 때문(README "새 연도 추가").
 
@@ -64,6 +65,11 @@ head = {k: v for k, v in entry.items() if k not in ("redirects", "rewrites")}
 text = json.dumps(head, indent=2, ensure_ascii=False)[:-2]
 entry_path.write_text(f'{text},\n  "redirects": [\n{redirects}\n  ],\n  "rewrites": [\n{lines}\n  ]\n}}\n', encoding="utf-8")
 print("연결", "entry/vercel.json", f"/{YEAR} → {ZONE}")
+
+# 3-1) 검색엔진 안내에 새 연도 페이지 목록 추가
+robots = ROOT / "entry" / "robots.txt"
+robots.write_text(robots.read_text(encoding="utf-8").rstrip("\n") + f"\nSitemap: https://khid.grad.khu.ac.kr/{YEAR}/sitemap.xml\n", encoding="utf-8")
+print("추가", "entry/robots.txt", f"/{YEAR}/sitemap.xml")
 
 # 4) 보안 알림 목록에 추가
 dep = ROOT / ".github" / "dependabot.yml"

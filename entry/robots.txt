@@ -1,0 +1,8 @@
+# 검색엔진 안내 (khid.grad.khu.ac.kr/robots.txt) — 모든 페이지 수집 허용 + 연도별 페이지 목록 위치
+# 새 연도는 scripts/new-year.py가 Sitemap 줄을 자동으로 추가함
+User-agent: *
+Allow: /
+
+Sitemap: https://khid.grad.khu.ac.kr/2024/sitemap.xml
+Sitemap: https://khid.grad.khu.ac.kr/2025/sitemap.xml
+Sitemap: https://khid.grad.khu.ac.kr/2026/sitemap.xml
