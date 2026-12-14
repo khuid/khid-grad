@@ -19,7 +19,7 @@ const poppins = localFont({
 // 링크 미리보기(카톡·인스타 등): 아카이브 사이트의 2024 초대장(클립 없는 것, archive-site/public/exhibitions/2024/invitation-plain.png)을
 //   검정 바탕 1200×630 가운데에 놓은 것 → public/2024/og.jpg (사용자 결정 2026-11-05)
 export const metadata: Metadata = {
-  title: "KHID 2024 Graduation Exhibition",
+  title: "경희대학교 산업디자인학과 제33회 졸업전시 2024 | KHID",
   description: "경희대학교 산업디자인학과 제33회 졸업전시 — EXPLORER",
   openGraph: {
     type: "website",

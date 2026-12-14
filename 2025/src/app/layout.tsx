@@ -19,7 +19,7 @@ const SITE =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "KHID Graduation Exhibition",
+  title: "경희대학교 산업디자인학과 졸업전시 | KHID",
   description:
     "경희대학교 산업디자인학과 졸업전시. Kyung Hee University Industrial Design graduation exhibition.",
 };

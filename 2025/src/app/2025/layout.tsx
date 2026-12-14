@@ -19,7 +19,7 @@ const pretendard = localFont({
 
 // 링크 미리보기(카톡·인스타 등): 프레이머 사이트 설정 Social preview 원본(1200×630) → public/2025/og.jpg (2026-10-31)
 export const metadata: Metadata = {
-  title: "KHID 2025 Graduation Exhibition",
+  title: "경희대학교 산업디자인학과 제34회 졸업전시 2025 | KHID",
   description: "경희대학교 산업디자인학과 제34회 졸업전시 — THE NEXT MOVE : 공존의 설계",
   openGraph: {
     type: "website",

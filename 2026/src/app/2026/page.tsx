@@ -8,7 +8,7 @@ import Hero from "./_components/Hero";
 import SiteCursor from "./_components/SiteCursor";
 
 export const metadata: Metadata = {
-  title: "KHID 2026 Graduation Exhibition",
+  title: "경희대학교 산업디자인학과 제35회 졸업전시 2026 | KHID",
   description: "경희대학교 산업디자인학과 2026 졸업전시",
 };
 
